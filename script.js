@@ -64,11 +64,21 @@ const CONFIG = {
     },
   ],
 
-  exp:[
+  exp: [
     {
-      //Exprience
-  }
-],
+      company: "DevIT",
+      role: "AI/ML Intern",
+      duration: "Internship",
+      location: "India",
+      desc: "Working on AI/ML solutions and software development for real-world applications.",
+      achievements: [
+        "Implemented face recognition-based identity verification to prevent users from uploading photographs belonging to other individuals.",
+        "Worked on integrating AI/ML capabilities into existing application workflows.",
+        "Contributed to application development and problem-solving in a production-oriented environment.",
+      ],
+      tags: ["Python", "AI/ML", "Face Recognition", "Software Development"],
+    },
+  ],
 
   projects: [
     {
@@ -86,8 +96,8 @@ const CONFIG = {
         "JSON",
         "Pydantic",
         "PDFPlumber",
-        "React", 
-        "FastAPI"
+        "React",
+        "FastAPI",
       ],
       github: "https://github.com/yashiscoder/Invoice-MCP",
       live: "",
@@ -284,6 +294,27 @@ $("#stack").innerHTML = C.projects
       `<article class="pc rv" style="--i:${i}" data-cur="Open"><div><p class="no"><b>${String(i + 1).padStart(2, "0")}</b>${p.tags[0]}</p><h3>${p.title}</h3><p>${p.desc}</p><div class="tg">${tg(p.tags)}</div><div class="lk">${p.github ? `<a href="${p.github}" ${X}>GitHub ↗</a>` : ""}${p.live ? `<a href="${p.live}" ${X}>Live demo ↗</a>` : ""}</div></div><div class="pv" aria-hidden="true"><span>${p.emoji}</span></div></article>`,
   )
   .join("");
+
+$("#experience").innerHTML = C.exp
+  .map(
+    (e) => `
+      <article class="ak rv">
+        <div class="lt">EXP</div>
+        <h3>${e.role}</h3>
+        <p><strong>${e.company}</strong> · ${e.location}</p>
+        <p>${e.duration}</p>
+        <p>${e.desc}</p>
+
+        <ul>
+          ${e.achievements.map((a) => `<li>${a}</li>`).join("")}
+        </ul>
+
+        <div class="tg">${tg(e.tags)}</div>
+      </article>
+    `,
+  )
+  .join("");
+
 $("#agrid").innerHTML = C.paper
   .map(
     (p, i) =>
@@ -300,6 +331,7 @@ $("#soc").innerHTML = C.socials
   .join("");
 const nav = [
   ["About", "#about"],
+  ["Experience", "#exp"],
   ["Projects", "#projects"],
   ["Achievement", "#paper"],
   ["Contact", "#contact"],
