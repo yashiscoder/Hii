@@ -64,7 +64,34 @@ const CONFIG = {
     },
   ],
 
+  exp:[
+    {
+      //Exprience
+  }
+],
+
   projects: [
+    {
+      emoji: "🤖",
+      title: "Invoice MCP Server",
+      desc: "An MCP Server that takes invoices in PDF/TXT/CSV/XLSX format in English, Hindi and Hinglish, uses an LLM to extract data from it, validate and provide structured clean JSON. This is used in Claude Desktop.",
+      tags: [
+        "Python",
+        "Antigravity CLI / Claude Desktop",
+        "Devanagari",
+        "Streamlit",
+        "Gradio",
+        "FastMCP",
+        "Groq / Gemini",
+        "JSON",
+        "Pydantic",
+        "PDFPlumber",
+        "React", 
+        "FastAPI"
+      ],
+      github: "https://github.com/yashiscoder/Invoice-MCP",
+      live: "",
+    },
     {
       emoji: "🔐",
       title: "SecurePass-Manager",
