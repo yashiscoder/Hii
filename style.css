@@ -192,8 +192,9 @@ nav {
   gap: 0.6rem;
   padding: 0.5rem 0.5rem 0.5rem 1.3rem;
   background: rgba(19, 19, 21, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: var(--hyalite, blur(16px));
+  -webkit-backdrop-filter: var(--hyalite, blur(16px));
+  box-shadow: var(--hyalite-edge, none);
   border: 1px solid var(--ln);
   border-radius: 999px;
   transition: transform 0.6s var(--ease);
@@ -388,6 +389,390 @@ nav.hide {
     transform: translate(-50%, -50%) scale(1);
     opacity: 0;
   }
+}
+
+/* liquid glass (hyalite.js). --hyalite is only set where refraction renders */
+.btn.glass {
+  backdrop-filter: var(--hyalite, blur(6px));
+  -webkit-backdrop-filter: var(--hyalite, blur(6px));
+  box-shadow: var(--hyalite-edge, none);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* lower tint so the bending shows; other browsers keep the darker one */
+nav.lg {
+  background: rgba(19, 19, 21, 0.45);
+}
+
+/* backdrop for the glass to bend */
+
+/* =========================================
+   MODERN REFRACTION-READY BACKGROUND
+   Crisp high-contrast geometry + prism orbs
+   for Hyalite liquid glass cards to bend
+========================================= */
+
+html {
+  background: #06070b;
+}
+
+body {
+  background: transparent;
+  position: relative;
+}
+
+/* Deep obsidian canvas with subtle atmospheric color anchors */
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 45% at 14% 12%, rgba(164, 255, 26, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 86% 24%, rgba(0, 212, 255, 0.13), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 50% 82%, rgba(123, 92, 255, 0.14), transparent 65%),
+    #06070b;
+}
+
+/* Dual-scale precision architectural grid + micro dot matrix
+   High enough contrast on lines so glass bevels visibly bend them */
+#fx::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    radial-gradient(circle, rgba(164, 255, 26, 0.22) 1px, transparent 1.2px);
+  background-size: 72px 72px, 72px 72px, 72px 72px;
+  background-position: 0 0, 0 0, 36px 36px;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 35%, transparent 100%);
+}
+
+/* Fine film grain */
+#fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+#fx i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 1. Crisp-cored lime/cyan prism orb (top-right) */
+#fx i:nth-child(1) {
+  width: 22vmax;
+  aspect-ratio: 1;
+  top: 4%;
+  right: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(220, 255, 140, 0.95) 0%,
+    rgba(164, 255, 26, 0.7) 24%,
+    rgba(0, 212, 255, 0.42) 55%,
+    transparent 74%
+  );
+  filter: blur(12px);
+  opacity: 0.58;
+  animation: fxDriftA 22s ease-in-out infinite alternate;
+}
+
+/* 2. Sharp glowing orbital ring (left-mid, sits behind Experience / About) */
+#fx i:nth-child(2) {
+  width: 26vmax;
+  aspect-ratio: 1;
+  top: 26%;
+  left: -6vmax;
+  border-radius: 50%;
+  border: 2px solid rgba(164, 255, 26, 0.48);
+  box-shadow:
+    0 0 28px rgba(164, 255, 26, 0.25),
+    inset 0 0 28px rgba(0, 212, 255, 0.22);
+  background: radial-gradient(circle, rgba(164, 255, 26, 0.08) 0%, transparent 65%);
+  animation: fxSpin 36s linear infinite;
+}
+
+/* 3. Diagonal neon light ribbon (sweeps behind project cards for strong edge refraction) */
+#fx i:nth-child(3) {
+  width: 115vmax;
+  height: 6px;
+  top: 46%;
+  left: -10vmax;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.9) 25%,
+    rgba(164, 255, 26, 0.95) 52%,
+    rgba(255, 61, 154, 0.85) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 24px rgba(0, 212, 255, 0.55),
+    0 0 60px rgba(164, 255, 26, 0.28);
+  transform: rotate(-16deg);
+  opacity: 0.72;
+  animation: fxBeamA 18s ease-in-out infinite alternate;
+}
+
+/* 4. Crisp violet/magenta gradient capsule (center-right, creates chromatic dispersion on bevels) */
+#fx i:nth-child(4) {
+  width: 24vmax;
+  height: 9vmax;
+  top: 52%;
+  right: 6%;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #7b5cff 0%, #ff3d9a 55%, #ffb31a 100%);
+  filter: blur(8px);
+  opacity: 0.48;
+  transform: rotate(-24deg);
+  animation: fxDriftB 25s ease-in-out infinite alternate;
+}
+
+/* 5. Precision concentric reticle ring (center-left) */
+#fx i:nth-child(5) {
+  width: 16vmax;
+  aspect-ratio: 1;
+  top: 64%;
+  left: 16%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.45);
+  box-shadow:
+    0 0 0 18px rgba(123, 92, 255, 0.08),
+    0 0 0 19px rgba(123, 92, 255, 0.25),
+    0 0 26px rgba(0, 212, 255, 0.22);
+  animation: fxSpinRev 28s linear infinite;
+}
+
+/* 6. Secondary diagonal laser accent (lower-left to mid-right) */
+#fx i:nth-child(6) {
+  width: 95vmax;
+  height: 3px;
+  top: 74%;
+  right: -8vmax;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(123, 92, 255, 0.9) 30%,
+    rgba(0, 229, 255, 0.9) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 20px rgba(123, 92, 255, 0.55);
+  transform: rotate(14deg);
+  opacity: 0.65;
+  animation: fxBeamB 21s ease-in-out infinite alternate;
+}
+
+/* 7. Rotated geometric wireframe diamond (upper-left) */
+#fx i:nth-child(7) {
+  width: 11vmax;
+  aspect-ratio: 1;
+  top: 16%;
+  left: 22%;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 20px rgba(164, 255, 26, 0.14),
+    0 0 24px rgba(0, 212, 255, 0.16);
+  transform: rotate(45deg);
+  animation: fxFloatRot 26s ease-in-out infinite alternate;
+}
+
+/* 8. Deep atmospheric aurora bloom (soft ambient backdrop depth) */
+#fx i:nth-child(8) {
+  width: 42vmax;
+  aspect-ratio: 1;
+  top: 32%;
+  left: 30%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b5cff, #00d1b2);
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: fxDriftA 34s ease-in-out infinite alternate-reverse;
+}
+
+/* 9. Crisp cyan-lime prism sphere (lower-right, behind Proof / Achievement cards) */
+#fx i:nth-child(9) {
+  width: 15vmax;
+  aspect-ratio: 1;
+  bottom: 14%;
+  right: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(180, 255, 255, 0.95) 0%,
+    rgba(0, 212, 255, 0.72) 32%,
+    rgba(123, 92, 255, 0.45) 64%,
+    transparent 76%
+  );
+  filter: blur(10px);
+  opacity: 0.52;
+  animation: fxDriftB 24s ease-in-out infinite alternate-reverse;
+}
+
+/* 10. Bottom horizon arc (behind Contact section) */
+#fx i:nth-child(10) {
+  width: 70vmax;
+  height: 22vmax;
+  bottom: -14vmax;
+  left: 15%;
+  border-radius: 50%;
+  border-top: 2px solid rgba(164, 255, 26, 0.45);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(164, 255, 26, 0.22) 0%,
+    rgba(0, 212, 255, 0.1) 45%,
+    transparent 75%
+  );
+  box-shadow: 0 -10px 45px rgba(164, 255, 26, 0.2);
+  animation: fxDriftA 30s ease-in-out infinite alternate;
+}
+
+@keyframes fxDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-24px, 34px, 0) scale(0.96);
+  }
+}
+
+@keyframes fxDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-24deg) scale(1);
+  }
+  100% {
+    transform: translate3d(-40px, -30px, 0) rotate(-14deg) scale(1.1);
+  }
+}
+
+@keyframes fxBeamA {
+  0% {
+    transform: translate3d(-2%, -18px, 0) rotate(-16deg);
+  }
+  100% {
+    transform: translate3d(2%, 24px, 0) rotate(-13deg);
+  }
+}
+
+@keyframes fxBeamB {
+  0% {
+    transform: translate3d(2%, 14px, 0) rotate(14deg);
+  }
+  100% {
+    transform: translate3d(-2%, -20px, 0) rotate(11deg);
+  }
+}
+
+@keyframes fxSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@keyframes fxSpinRev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fxFloatRot {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(45deg);
+  }
+  100% {
+    transform: translate3d(24px, -24px, 0) rotate(68deg);
+  }
+}
+
+/* Hero ambient lighting */
+#hero .glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      650px circle at var(--mx, 70%) var(--my, 30%),
+      rgba(164, 255, 26, 0.12),
+      transparent 65%
+    ),
+    radial-gradient(
+      450px circle at 15% 75%,
+      rgba(0, 194, 255, 0.06),
+      transparent 70%
+    );
+}
+
+/* Subtle section separation */
+.sec {
+  position: relative;
+}
+
+.sec:not(.ct)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--pad);
+  right: var(--pad);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(164, 255, 26, 0.16),
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #fx i {
+    animation: none !important;
+  }
+}
+
+
+/* glass cards */
+.pc.glass,
+.ak.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  backdrop-filter: var(--hyalite, blur(14px) saturate(1.6));
+  -webkit-backdrop-filter: var(--hyalite, blur(14px) saturate(1.6));
+  box-shadow: var(--hyalite-edge, none), 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pc.glass p,
+.ak.glass p,
+.ak.glass li,
+.glass .no,
+.glass .tg span {
+  color: #dcdce2;
+}
+
+.glass .pv {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* hero */
@@ -1074,8 +1459,8 @@ nav.hide {
   }
 
   nav {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: var(--hyalite, blur(10px));
+    -webkit-backdrop-filter: var(--hyalite, blur(10px));
   }
 }
 
@@ -1183,4 +1568,51 @@ nav.hide {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Premium glass surfaces */
+.pc,
+.ak {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.pc:hover,
+.ak:hover {
+  border-color: rgba(164, 255, 26, 0.35);
+
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.3),
+    0 0 35px rgba(164, 255, 26, 0.045);
+}
+
+/* Premium section headings */
+.h2 {
+  text-shadow: 0 0 45px rgba(164, 255, 26, 0.045);
+}
+
+/* Subtle background for profile image */
+.av {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(164, 255, 26, 0.035);
+}
+
+/* Smooth background transitions */
+.pv {
+  background-color: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }

@@ -413,8 +413,7 @@ let ctr = [],
   half = 0,
   flat = false;
 function chk() {
-  flat =
-    innerWidth <= 860 || cards.some((c) => c.offsetHeight > innerHeight - 150);
+  flat = true; // glass cards must not overlap
   stk.classList.toggle("flat", flat);
   if (flat)
     cards.forEach((c) => {
@@ -717,3 +716,16 @@ $("#copy").addEventListener("click", () => {
     () => say(C.email),
   );
 });
+
+/* liquid glass: navbar + secondary hero button */
+if (window.Hyalite) {
+  Hyalite.attach(nv, { bevel: 20, thickness: 40, blur: 4 });
+  nv.classList.toggle("lg", Hyalite.supported());
+  $$(".pc, .ak").forEach((c) => {
+    c.classList.add("glass");
+    Hyalite.attach(c, { bevel: 34, thickness: 70, blur: 5, dispersion: 4, sat: 1.3 });
+  });
+  const gb = $(".cta .btn:not(.p)");
+  gb.classList.add("glass");
+  Hyalite.attach(gb, { bevel: 16, thickness: 30 });
+}
