@@ -393,8 +393,6 @@ nav.hide {
 
 /* liquid glass (hyalite.js). --hyalite is only set where refraction renders */
 .btn.glass {
-  backdrop-filter: var(--hyalite, blur(6px));
-  -webkit-backdrop-filter: var(--hyalite, blur(6px));
   box-shadow: var(--hyalite-edge, none);
   background: rgba(255, 255, 255, 0.04);
 }
@@ -407,13 +405,13 @@ nav.lg {
 /* backdrop for the glass to bend */
 
 /* =========================================
-   MODERN REFRACTION-READY BACKGROUND (GPU-FAST)
-   Static, blur-free gradients + crisp geometry so
-   Hyalite's SVG backdrop-filter doesn't re-run at 60fps
+   SCROLL-DYNAMIC DARK-TITANIUM BACKGROUND
+   Architectural folds + parallax hairline grid +
+   scroll-sweeping studio light (zero idle lag)
 ========================================= */
 
 html {
-  background: #06070b;
+  background: #070709;
 }
 
 body {
@@ -427,187 +425,56 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  contain: strict;
-  background:
-    radial-gradient(ellipse 60% 45% at 14% 12%, rgba(164, 255, 26, 0.12), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 86% 24%, rgba(0, 212, 255, 0.13), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 50% 82%, rgba(123, 92, 255, 0.14), transparent 65%),
-    #06070b;
+  background-color: #070709;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='studio' cx='78%25' cy='16%25' r='52%25'%3E%3Cstop offset='0%25' stop-color='%23a4ff1a' stop-opacity='.11'/%3E%3Cstop offset='42%25' stop-color='%23232a20' stop-opacity='.18'/%3E%3Cstop offset='100%25' stop-color='%23070709' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='slate' cx='20%25' cy='78%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2394a3b8' stop-opacity='.09'/%3E%3Cstop offset='55%25' stop-color='%231e2430' stop-opacity='.12'/%3E%3Cstop offset='100%25' stop-color='%23070709' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='fold1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='.065'/%3E%3Cstop offset='45%25' stop-color='%23a4ff1a' stop-opacity='.03'/%3E%3Cstop offset='100%25' stop-color='%23070709' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='fold2' x1='100%25' y1='0%25' x2='15%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0' stop-opacity='.055'/%3E%3Cstop offset='60%25' stop-color='%23181a20' stop-opacity='.25'/%3E%3Cstop offset='100%25' stop-color='%23070709' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='edgeW' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='35%25' stop-color='%23ffffff' stop-opacity='.16'/%3E%3Cstop offset='68%25' stop-color='%23a4ff1a' stop-opacity='.24'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='edgeS' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='50%25' stop-color='%23ffffff' stop-opacity='.11'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23studio)'/%3E%3Crect width='1600' height='900' fill='url(%23slate)'/%3E%3Cpath d='M-100 900 L-100 540 C 320 520, 620 260, 1080 180 C 1340 135, 1500 40, 1700 -40 L1700 900 Z' fill='url(%23fold2)'/%3E%3Cpath d='M-100 900 L-100 680 C 280 560, 640 700, 1060 440 C 1340 265, 1520 220, 1700 240 L1700 900 Z' fill='url(%23fold1)'/%3E%3Cpath d='M-100 540 C 320 520, 620 260, 1080 180 C 1340 135, 1500 40, 1700 -40' fill='none' stroke='url(%23edgeS)' stroke-width='1.2'/%3E%3Cpath d='M-100 680 C 280 560, 640 700, 1060 440 C 1340 265, 1520 220, 1700 240' fill='none' stroke='url(%23edgeW)' stroke-width='1.5'/%3E%3Cpath d='M240 -40 L920 940 M1240 -40 L560 940' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translate3d(0, calc(var(--bp, 0) * -36px), 0) scale(1.06);
 }
 
-/* Dual-scale precision architectural grid + micro dot matrix */
+/* Scroll-parallax architectural hairline grid */
 #fx::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -96px 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    radial-gradient(circle, rgba(164, 255, 26, 0.2) 1px, transparent 1.2px);
-  background-size: 72px 72px, 72px 72px, 72px 72px;
-  background-position: 0 0, 0 0, 36px 36px;
+    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 96px 96px;
+  transform: translate3d(0, var(--gy, 0px), 0);
 }
 
-#fx i {
+/* Scroll-reactive studio light sweep behind glass cards */
+#fx::after {
+  content: "";
   position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-/* 1. Crisp-cored lime/cyan prism orb (top-right) — pre-softened gradient, zero CSS blur */
-#fx i:nth-child(1) {
-  width: 24vmax;
-  aspect-ratio: 1;
-  top: 4%;
-  right: 7%;
-  border-radius: 50%;
+  inset: -20%;
   background: radial-gradient(
-    circle at 38% 38%,
-    rgba(225, 255, 160, 0.55) 0%,
-    rgba(164, 255, 26, 0.34) 22%,
-    rgba(0, 212, 255, 0.18) 52%,
-    transparent 72%
+    42vmax circle at 50% 50%,
+    rgba(164, 255, 26, 0.09) 0%,
+    rgba(226, 232, 240, 0.045) 36%,
+    transparent 70%
+  );
+  transform: translate3d(
+    calc((var(--bp, 0) - 0.5) * -30vw),
+    calc((var(--bp, 0) - 0.5) * 28vh),
+    0
   );
 }
 
-/* 2. Sharp glowing orbital ring (left-mid) */
-#fx i:nth-child(2) {
-  width: 26vmax;
-  aspect-ratio: 1;
-  top: 26%;
-  left: -6vmax;
-  border-radius: 50%;
-  border: 2px solid rgba(164, 255, 26, 0.42);
-  background: radial-gradient(
-    circle,
-    rgba(164, 255, 26, 0.08) 0%,
-    rgba(0, 212, 255, 0.08) 58%,
-    transparent 72%
-  );
+/* Disable extra child layers */
+#fx i {
+  display: none;
 }
 
-/* 3. Diagonal neon light ribbon (sweeps behind project cards for edge refraction) */
-#fx i:nth-child(3) {
-  width: 115vmax;
-  height: 5px;
-  top: 46%;
-  left: -10vmax;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 212, 255, 0.85) 25%,
-    rgba(164, 255, 26, 0.9) 52%,
-    rgba(255, 61, 154, 0.8) 78%,
-    transparent 100%
-  );
-  transform: rotate(-16deg);
-  opacity: 0.65;
-}
-
-/* 4. Crisp violet/magenta gradient capsule (center-right) */
-#fx i:nth-child(4) {
-  width: 22vmax;
-  height: 8vmax;
-  top: 52%;
-  right: 6%;
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 61, 154, 0.45) 0%,
-    rgba(123, 92, 255, 0.35) 50%,
-    transparent 76%
-  );
-  transform: rotate(-24deg);
-}
-
-/* 5. Precision concentric reticle ring (center-left) */
-#fx i:nth-child(5) {
-  width: 16vmax;
-  aspect-ratio: 1;
-  top: 64%;
-  left: 16%;
-  border-radius: 50%;
-  border: 1.5px solid rgba(0, 212, 255, 0.4);
-  outline: 1px solid rgba(123, 92, 255, 0.25);
-  outline-offset: 18px;
-}
-
-/* 6. Secondary diagonal laser accent (lower-left to mid-right) */
-#fx i:nth-child(6) {
-  width: 95vmax;
-  height: 3px;
-  top: 74%;
-  right: -8vmax;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(123, 92, 255, 0.85) 30%,
-    rgba(0, 229, 255, 0.85) 65%,
-    transparent 100%
-  );
-  transform: rotate(14deg);
-  opacity: 0.6;
-}
-
-/* 7. Rotated geometric wireframe diamond (upper-left) */
-#fx i:nth-child(7) {
-  width: 11vmax;
-  aspect-ratio: 1;
-  top: 16%;
-  left: 22%;
-  border-radius: 22px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  background: linear-gradient(135deg, rgba(164, 255, 26, 0.08), rgba(0, 212, 255, 0.06));
-  transform: rotate(45deg);
-}
-
-/* 8. Soft ambient aurora bloom (gradient only, zero CSS blur) */
-#fx i:nth-child(8) {
-  width: 48vmax;
-  aspect-ratio: 1;
-  top: 28%;
-  left: 26%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(123, 92, 255, 0.16) 0%,
-    rgba(0, 209, 178, 0.1) 45%,
-    transparent 72%
-  );
-}
-
-/* 9. Crisp cyan-lime prism sphere (lower-right, behind Proof / Achievement cards) */
-#fx i:nth-child(9) {
-  width: 17vmax;
-  aspect-ratio: 1;
-  bottom: 14%;
-  right: 14%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 32%,
-    rgba(180, 255, 255, 0.55) 0%,
-    rgba(0, 212, 255, 0.36) 32%,
-    rgba(123, 92, 255, 0.18) 62%,
-    transparent 76%
-  );
-}
-
-/* 10. Bottom horizon arc (behind Contact section) */
-#fx i:nth-child(10) {
-  width: 70vmax;
-  height: 22vmax;
-  bottom: -14vmax;
-  left: 15%;
-  border-radius: 50%;
-  border-top: 2px solid rgba(164, 255, 26, 0.4);
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(164, 255, 26, 0.18) 0%,
-    rgba(0, 212, 255, 0.08) 45%,
-    transparent 75%
-  );
+@media (prefers-reduced-motion: reduce) {
+  #fx,
+  #fx::before,
+  #fx::after {
+    transform: none !important;
+  }
 }
 
 /* Hero ambient lighting */
@@ -654,9 +521,7 @@ body {
 .pc.glass,
 .ak.glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
-  backdrop-filter: var(--hyalite, blur(14px) saturate(1.6));
-  -webkit-backdrop-filter: var(--hyalite, blur(14px) saturate(1.6));
-  box-shadow: var(--hyalite-edge, none), 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 24px rgba(255, 255, 255, 0.04), 0 24px 60px rgba(0, 0, 0, 0.35);
   border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -1476,9 +1341,6 @@ body {
     rgba(255, 255, 255, 0.015)
   );
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
   border: 1px solid rgba(255, 255, 255, 0.09);
 
   box-shadow:
@@ -1510,6 +1372,56 @@ body {
 /* Smooth background transitions */
 .pv {
   background-color: rgba(255, 255, 255, 0.025);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+}
+/* moving background: animates only translate/scale/rotate, so no repaints or live filters */
+#fx::before {
+  inset: -96px;
+  animation: grid 14s linear infinite;
+}
+
+#fx i {
+  display: block;
+  position: absolute;
+  width: var(--s);
+  aspect-ratio: 1;
+  left: var(--l);
+  top: var(--t);
+  border-radius: 50%;
+  opacity: 1;
+  border: 0;
+  background: radial-gradient(closest-side, rgba(var(--c), 0.34), rgba(var(--c), 0.12) 55%, transparent);
+  animation: drift var(--d) ease-in-out infinite alternate;
+}
+
+#fx i:nth-child(n + 8) { display: none; }
+#fx i:nth-child(1) { --s: 48vmax; --c: 164, 255, 26; --l: 60%; --t: -20%; --d: 16s; }
+#fx i:nth-child(2) { --s: 40vmax; --c: 0, 194, 255; --l: -12%; --t: 45%; --d: 21s; }
+#fx i:nth-child(3) { --s: 36vmax; --c: 123, 92, 255; --l: 45%; --t: 60%; --d: 18s; }
+#fx i:nth-child(n + 4):nth-child(-n + 7) {
+  background: none;
+  border: 1.5px solid rgba(var(--c), 0.45);
+  border-radius: 30%;
+}
+#fx i:nth-child(4) { --s: 110px; --c: 164, 255, 26; --l: 8%; --t: 18%; --d: 11s; }
+#fx i:nth-child(5) { --s: 60px; --c: 0, 194, 255; --l: 82%; --t: 38%; --d: 9s; }
+#fx i:nth-child(6) { --s: 160px; --c: 255, 255, 255; --l: 70%; --t: 70%; --d: 15s; }
+#fx i:nth-child(7) { --s: 44px; --c: 123, 92, 255; --l: 30%; --t: 80%; --d: 8s; }
+
+@keyframes grid {
+  to { translate: 96px 96px; }
+}
+
+@keyframes drift {
+  to {
+    translate: 9vw -12vh;
+    scale: 1.18;
+    rotate: 140deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fx::before,
+  #fx i {
+    animation: none;
+  }
 }
