@@ -356,14 +356,14 @@ filter:
           <!-- Arms -->
           <g class="arm left">
             <ellipse cx="11" cy="45" rx="4" ry="8"
-              fill="#8ad51a"/>
+              fill="#B99AFF"/>
           </g>
 
           <g class="arm right">
             <ellipse cx="65" cy="42" rx="4.5" ry="8"
-              fill="#8ad51a"/>
+              fill="#B99AFF"/>
             <circle cx="65" cy="34" r="4"
-              fill="#a4ff1a"/>
+              fill="#d3c1ff"/>
           </g>
 
         </g>
