@@ -1,112 +1,627 @@
-/* Shimeji-style page mascot: walks, climbs, naps, waves; drag it and it falls. Original art, no images. */
+
+/* ==========================================================
+   YK PAGE BUDDY — Interactive Shimeji Mascot
+   Original SVG art | Neon Lime | Interactive Animations
+========================================================== */
+
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const S = 72, LIME = "#a4ff1a";
+  if (
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.getElementById("shj")
+  ) return;
+
+  const SIZE = 76;
+  const LIME = "#a4ff1a";
+
   const css = `
-#shj{position:fixed;left:0;top:0;width:${S}px;height:${S}px;z-index:60;cursor:grab!important;touch-action:none;user-select:none;will-change:transform}
-#shj.drag{cursor:grabbing!important}
-#shj .m{width:100%;height:100%;transform-origin:50% 100%;transition:transform .15s}
-#shj[data-d="-1"] .m{transform:scaleX(-1)}
-#shj[data-s="climb"] .m{transform:rotate(90deg)}
-#shj[data-s="climb"][data-d="1"] .m{transform:rotate(-90deg)}
-#shj svg{width:100%;height:100%;overflow:visible}
-#shj .eye{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
-#shj[data-s="sleep"] .eye{animation:none;transform:scaleY(.12)}
-#shj .fl,#shj .fr{transform-box:fill-box;transform-origin:50% 0}
-#shj[data-s="walk"] .fl,#shj[data-s="climb"] .fl{animation:st .35s infinite alternate}
-#shj[data-s="walk"] .fr,#shj[data-s="climb"] .fr{animation:st .35s infinite alternate-reverse}
-#shj[data-s="walk"] .bd{animation:bob .35s infinite alternate}
-#shj[data-s="idle"] .bd,#shj[data-s="sleep"] .bd{animation:br 2.4s ease-in-out infinite}
-#shj[data-s="sit"] .bd{transform:scaleY(.86);transform-box:fill-box;transform-origin:50% 100%}
-#shj[data-s="fall"] .fl,#shj[data-s="drag"] .fl{animation:fl .25s infinite alternate}
-#shj[data-s="fall"] .fr,#shj[data-s="drag"] .fr{animation:fl .25s infinite alternate-reverse}
-#shj .arm{transform-box:fill-box;transform-origin:50% 100%;opacity:0}
-#shj[data-s="wave"] .arm{opacity:1;animation:wv .3s infinite alternate}
-#shj .z{position:absolute;right:-6px;top:-14px;font:700 13px monospace;color:${LIME};opacity:0}
-#shj[data-s="sleep"] .z{opacity:1;animation:zz 2s infinite}
-#shjb{position:absolute;bottom:${S + 6}px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,20,24,.92);color:#f3f3ef;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px;font:12px "DM Mono",monospace;opacity:0;pointer-events:none;transition:opacity .2s}
-#shjb.on{opacity:1}
-@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes st{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@keyframes bob{to{transform:translateY(-3px)}}
-@keyframes br{50%{transform:scale(1.03,.97)}}
-@keyframes fl{to{transform:rotate(30deg) translateY(2px)}}
-@keyframes wv{from{transform:rotate(-20deg)}to{transform:rotate(30deg)}}
-@keyframes zz{0%{transform:translate(0,6px);opacity:0}30%{opacity:1}100%{transform:translate(8px,-10px);opacity:0}}`;
-  const st = document.createElement("style"); st.textContent = css; document.head.append(st);
-  const el = document.createElement("div"); el.id = "shj"; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<div class="m"><svg viewBox="0 0 72 72">
-    <ellipse class="fl" cx="26" cy="66" rx="8" ry="5" fill="#6fb800"/><ellipse class="fr" cx="46" cy="66" rx="8" ry="5" fill="#6fb800"/>
-    <g class="bd"><path d="M10 40C10 20 22 8 36 8s26 12 26 32c0 14-6 24-26 24S10 54 10 40z" fill="${LIME}"/>
-    <path d="M18 24c4-8 12-12 20-11" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <g class="eye"><ellipse cx="27" cy="38" rx="4" ry="6" fill="#0b0b0c"/><ellipse cx="45" cy="38" rx="4" ry="6" fill="#0b0b0c"/></g>
-    <circle cx="20" cy="47" r="4" fill="#ff7aa8" opacity=".55"/><circle cx="52" cy="47" r="4" fill="#ff7aa8" opacity=".55"/>
-    <path d="M32 48q4 4 8 0" stroke="#0b0b0c" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
-    <ellipse class="arm" cx="62" cy="40" rx="5" ry="10" fill="#8fe000"/></svg></div>
-    <span class="z">z z</span><div id="shjb"></div>`;
-  document.body.append(el);
-  const bub = el.querySelector("#shjb");
-  const say = (t, ms = 2400) => { bub.textContent = t; bub.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(() => bub.classList.remove("on"), ms); };
-  const lines = ["Hi! I'm YK's page buddy 👋", "Check out the projects!", "Yash is open to internships 👀", "Python, NLP, FastAPI, .NET...", "Psst, try dragging me!", "Hire Yash? 😳"];
+  #shj {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: ${SIZE}px;
+    height: ${SIZE}px;
+    z-index: 9999;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 7px 10px rgba(0,0,0,.24));
+  }
 
-  const floor = () => innerHeight - S - 6, maxX = () => innerWidth - S;
-  let x = innerWidth * 0.2, y = floor(), vy = 0, dir = 1, state = "walk", t = 3, last = 0, drag = null, moved = 0;
-  const set = (s, dur) => { state = s; t = dur; el.dataset.s = s; el.dataset.d = dir; };
-  const pick = () => {
-    const r = Math.random();
-    if (r < 0.5) { dir = Math.random() < 0.5 ? -1 : 1; set("walk", 3 + Math.random() * 5); }
-    else if (r < 0.7) set("idle", 2 + Math.random() * 2);
-    else if (r < 0.85) set("sit", 3 + Math.random() * 3);
-    else if (r < 0.95) set("sleep", 5 + Math.random() * 4);
-    else { set("wave", 1.6); say(lines[(Math.random() * lines.length) | 0]); }
+  #shj.drag {
+    cursor: grabbing;
+    filter:
+      drop-shadow(0 0 12px rgba(164,255,26,.5))
+      drop-shadow(0 9px 12px rgba(0,0,0,.3));
+  }
+
+  #shj .m {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 85%;
+    transition: transform .2s ease;
+  }
+
+  #shj[data-d="-1"] .m {
+    transform: scaleX(-1);
+  }
+
+  #shj svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Body */
+  #shj .body {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  #shj[data-s="walk"] .body {
+    animation: shj-bounce .32s infinite alternate;
+  }
+
+  #shj[data-s="idle"] .body,
+  #shj[data-s="sleep"] .body {
+    animation: shj-breathe 2.5s ease-in-out infinite;
+  }
+
+  #shj[data-s="sit"] .body {
+    transform: scaleY(.88);
+  }
+
+  #shj[data-s="climb"] .m {
+    transform: rotate(-12deg);
+  }
+
+  #shj[data-s="climb"][data-d="-1"] .m {
+    transform: scaleX(-1) rotate(-12deg);
+  }
+
+  #shj[data-s="fall"] .m {
+    animation: shj-tumble .45s infinite alternate;
+  }
+
+  #shj[data-s="drag"] .m {
+    transform: rotate(-9deg) scale(1.08);
+  }
+
+  /* Eyes */
+  #shj .eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shj-blink 4s infinite;
+  }
+
+  #shj[data-s="sleep"] .eye {
+    animation: none;
+    transform: scaleY(.1);
+  }
+
+  /* Legs */
+  #shj .leg {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+
+  #shj[data-s="walk"] .leg,
+  #shj[data-s="climb"] .leg {
+    animation: shj-step .3s infinite alternate;
+  }
+
+  #shj[data-s="walk"] .leg.right,
+  #shj[data-s="climb"] .leg.right {
+    animation-delay: -.3s;
+  }
+
+  /* Arms */
+  #shj .arm {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+
+  #shj[data-s="wave"] .arm.right {
+    animation: shj-wave .3s infinite alternate;
+  }
+
+  #shj[data-s="drag"] .arm {
+    animation: shj-flail .2s infinite alternate;
+  }
+
+  /* Sleeping */
+  #shj .zzz {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    font: 800 15px monospace;
+    color: ${LIME};
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #shj[data-s="sleep"] .zzz {
+    opacity: 1;
+    animation: shj-zzz 2s infinite;
+  }
+
+  /* Speech bubble */
+  #shjb {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+
+    width: max-content;
+    max-width: 190px;
+    white-space: normal;
+    text-align: center;
+
+    padding: 9px 13px;
+    border-radius: 12px;
+
+    color: #f5f5f5;
+    background: rgba(18,20,18,.94);
+    border: 1px solid rgba(164,255,26,.32);
+
+    font: 500 11px/1.5 "DM Mono", monospace;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  #shjb::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(18,20,18,.94);
+  }
+
+  #shjb.on {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Animations */
+  @keyframes shj-blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(.08); }
+  }
+
+  @keyframes shj-step {
+    from { transform: rotate(-28deg); }
+    to { transform: rotate(28deg); }
+  }
+
+  @keyframes shj-bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+  }
+
+  @keyframes shj-breathe {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.035,.97); }
+  }
+
+  @keyframes shj-wave {
+    from { transform: rotate(-35deg); }
+    to { transform: rotate(55deg); }
+  }
+
+  @keyframes shj-flail {
+    from { transform: rotate(-45deg); }
+    to { transform: rotate(45deg); }
+  }
+
+  @keyframes shj-tumble {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(18deg); }
+  }
+
+  @keyframes shj-zzz {
+    0% { transform: translate(0,5px) scale(.7); opacity:0; }
+    30% { opacity:1; }
+    100% { transform: translate(10px,-17px) scale(1.2); opacity:0; }
+  }
+
+  @media (max-width: 600px) {
+    #shj {
+      transform-origin: top left;
+    }
+
+    #shjb {
+      max-width: 155px;
+    }
+  }
+  `;
+
+  const style = document.createElement("style");
+  style.id = "shj-style";
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  /* Character */
+  const el = document.createElement("div");
+  el.id = "shj";
+  el.dataset.s = "idle";
+  el.dataset.d = "1";
+  el.setAttribute("aria-hidden", "true");
+
+  el.innerHTML = `
+    <div class="m">
+
+      <svg viewBox="0 0 76 76">
+
+        <defs>
+          <linearGradient id="shjBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d1ff75"/>
+            <stop offset="45%" stop-color="${LIME}"/>
+            <stop offset="100%" stop-color="#70c900"/>
+          </linearGradient>
+
+          <linearGradient id="shjFeet" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#b5f84d"/>
+            <stop offset="100%" stop-color="#65a900"/>
+          </linearGradient>
+
+          <filter id="shjGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse cx="38" cy="70" rx="21" ry="4"
+          fill="#000" opacity=".18"/>
+
+        <!-- Legs -->
+        <g class="leg left">
+          <ellipse cx="27" cy="65" rx="8" ry="6"
+            fill="url(#shjFeet)"/>
+          <ellipse cx="25" cy="63" rx="3" ry="1.5"
+            fill="#fff" opacity=".3"/>
+        </g>
+
+        <g class="leg right">
+          <ellipse cx="49" cy="65" rx="8" ry="6"
+            fill="url(#shjFeet)"/>
+          <ellipse cx="47" cy="63" rx="3" ry="1.5"
+            fill="#fff" opacity=".3"/>
+        </g>
+
+        <!-- Body -->
+        <g class="body">
+
+          <path
+            d="M11 40
+               C9 22 20 8 38 8
+               C56 8 67 22 65 40
+               C65 56 55 65 38 65
+               C21 65 11 56 11 40Z"
+            fill="url(#shjBody)"
+            stroke="#73bd0a"
+            stroke-width="1.2"
+          />
+
+          <!-- Top shine -->
+          <path
+            d="M20 25 C25 13 35 11 43 13"
+            stroke="#fff"
+            stroke-width="4"
+            stroke-linecap="round"
+            opacity=".48"
+            fill="none"
+          />
+
+          <!-- Side highlight -->
+          <ellipse cx="17" cy="39" rx="3" ry="9"
+            fill="#fff" opacity=".13"/>
+
+          <!-- Eyes -->
+          <g class="eye">
+            <ellipse cx="29" cy="38" rx="4.1" ry="5.7"
+              fill="#111a0b"/>
+            <ellipse cx="47" cy="38" rx="4.1" ry="5.7"
+              fill="#111a0b"/>
+
+            <circle cx="30.5" cy="36.5" r="1.6"
+              fill="#fff"/>
+            <circle cx="48.5" cy="36.5" r="1.6"
+              fill="#fff"/>
+          </g>
+
+          <!-- Blush -->
+          <ellipse cx="19" cy="47" rx="5" ry="3"
+            fill="#ff719f" opacity=".48"/>
+          <ellipse cx="57" cy="47" rx="5" ry="3"
+            fill="#ff719f" opacity=".48"/>
+
+          <!-- Smile -->
+          <path
+            d="M33 49 Q38 54 43 49"
+            stroke="#263b12"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+          />
+
+          <!-- Arms -->
+          <g class="arm left">
+            <ellipse cx="11" cy="45" rx="4" ry="8"
+              fill="#8ad51a"/>
+          </g>
+
+          <g class="arm right">
+            <ellipse cx="65" cy="42" rx="4.5" ry="8"
+              fill="#8ad51a"/>
+            <circle cx="65" cy="34" r="4"
+              fill="#a4ff1a"/>
+          </g>
+
+        </g>
+      </svg>
+
+    </div>
+
+    <span class="zzz">z Z</span>
+    <div id="shjb"></div>
+  `;
+
+  document.body.appendChild(el);
+
+  const bubble = el.querySelector("#shjb");
+
+  /* Messages */
+  const messages = [
+    "Hey! I'm YK's page buddy.",
+    "Have you explored the projects yet?",
+    "Yash builds things with AI & ML.",
+    "Python, NLP, FastAPI and .NET!",
+    "Psst... you can drag me!",
+    "Looking for an AI/ML developer? 👀",
+    "Don't forget to check the portfolio!",
+    "You're still here? Take a look around!",
+    "Catch me if you can!",
+    "I need a coffee break...",
+    "Hello there! 👋"
+  ];
+
+  let bubbleTimer;
+
+  function say(message, duration = 2500) {
+    bubble.textContent = message;
+    bubble.classList.add("on");
+
+    clearTimeout(bubbleTimer);
+
+    bubbleTimer = setTimeout(() => {
+      bubble.classList.remove("on");
+    }, duration);
+  }
+
+  /* Position */
+  const floor = () => innerHeight - SIZE - 6;
+  const maxX = () => Math.max(0, innerWidth - SIZE);
+
+  let x = innerWidth * .2;
+  let y = floor();
+
+  let velocityY = 0;
+  let direction = 1;
+  let state = "walk";
+  let timer = 3;
+
+  let last = 0;
+  let drag = null;
+  let moved = 0;
+  let raf = 0;
+  let destroyed = false;
+
+  const setState = (next, duration = 2) => {
+    state = next;
+    timer = duration;
+
+    el.dataset.s = next;
+    el.dataset.d = direction;
   };
-  const draw = () => { el.style.transform = `translate3d(${x}px,${y}px,0)`; };
 
+  function draw() {
+    el.style.transform =
+      `translate3d(${x}px,${y}px,0)`;
+  }
+
+  /* Random behaviour */
+  function chooseBehaviour() {
+    const r = Math.random();
+
+    if (r < .48) {
+      direction = Math.random() < .5 ? -1 : 1;
+      setState("walk", 3 + Math.random() * 4);
+    } else if (r < .68) {
+      setState("idle", 2 + Math.random() * 3);
+    } else if (r < .80) {
+      setState("sit", 3 + Math.random() * 3);
+    } else if (r < .91) {
+      setState("sleep", 5 + Math.random() * 4);
+    } else {
+      setState("wave", 1.8);
+      say(messages[Math.floor(Math.random() * messages.length)]);
+    }
+  }
+
+  /* Animation loop */
   function tick(now) {
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    if (destroyed) return;
+
+    const dt = last
+      ? Math.min((now - last) / 1000, .05)
+      : 0;
+
+    last = now;
+
     if (!drag) {
-      t -= dt;
+      timer -= dt;
+
       if (state === "walk") {
-        x += dir * 70 * dt;
+        x += direction * 72 * dt;
+
         if (x <= 0 || x >= maxX()) {
           x = Math.max(0, Math.min(maxX(), x));
-          if (Math.random() < 0.6) { dir = x === 0 ? -1 : 1; set("climb", 2.5 + Math.random() * 2); el.dataset.d = x === 0 ? -1 : 1; }
-          else { dir = -dir; el.dataset.d = dir; }
+
+          if (Math.random() < .5) {
+            direction = x === 0 ? 1 : -1;
+            setState("climb", 2 + Math.random() * 2);
+          } else {
+            direction *= -1;
+          }
+
+          el.dataset.d = direction;
         }
-      } else if (state === "climb") {
-        y -= 55 * dt;
-        if (t <= 0 || y < innerHeight * 0.3) { dir = x < 5 ? 1 : -1; vy = 0; set("fall", 9); }
-      } else if (state === "fall") {
-        vy += 1700 * dt; y += vy * dt;
-        if (y >= floor()) { y = floor(); vy = 0; set("idle", 1.2); }
       }
-      if (state !== "fall" && state !== "climb" && y < floor()) { vy = 0; set("fall", 9); }
-      if (t <= 0 && !["fall", "climb"].includes(state)) pick();
+
+      else if (state === "climb") {
+        y -= 48 * dt;
+
+        if (timer <= 0 || y < innerHeight * .35) {
+          velocityY = 0;
+          setState("fall", 8);
+        }
+      }
+
+      else if (state === "fall") {
+        velocityY += 1600 * dt;
+        y += velocityY * dt;
+
+        if (y >= floor()) {
+          y = floor();
+          velocityY = 0;
+          setState("idle", 1.5);
+        }
+      }
+
+      /* Falling after viewport resize */
+      if (
+        state !== "fall" &&
+        state !== "climb" &&
+        y < floor()
+      ) {
+        velocityY = 0;
+        setState("fall", 8);
+      }
+
+      if (
+        timer <= 0 &&
+        !["fall", "climb"].includes(state)
+      ) {
+        chooseBehaviour();
+      }
+
       draw();
     }
+
     raf = requestAnimationFrame(tick);
   }
 
-  el.addEventListener("pointerdown", (e) => {
-    el.setPointerCapture(e.pointerId); drag = { dx: e.clientX - x, dy: e.clientY - y }; moved = 0;
-    el.classList.add("drag"); set("drag", 99); bub.classList.remove("on"); e.preventDefault();
+  /* Drag interaction */
+  el.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
+
+    el.setPointerCapture(e.pointerId);
+
+    drag = {
+      dx: e.clientX - x,
+      dy: e.clientY - y
+    };
+
+    moved = 0;
+
+    el.classList.add("drag");
+    setState("drag", 99);
+
+    bubble.classList.remove("on");
+
+    e.preventDefault();
   });
-  el.addEventListener("pointermove", (e) => {
+
+  el.addEventListener("pointermove", e => {
     if (!drag) return;
-    const nx = e.clientX - drag.dx, ny = e.clientY - drag.dy; moved += Math.abs(nx - x) + Math.abs(ny - y);
-    x = Math.max(0, Math.min(maxX(), nx)); y = Math.max(0, Math.min(floor(), ny)); draw();
+
+    const nx = e.clientX - drag.dx;
+    const ny = e.clientY - drag.dy;
+
+    moved += Math.abs(nx - x) + Math.abs(ny - y);
+
+    x = Math.max(0, Math.min(maxX(), nx));
+    y = Math.max(0, Math.min(floor(), ny));
+
+    draw();
   });
-  const drop = () => {
-    if (!drag) return; drag = null; el.classList.remove("drag");
-    if (moved < 6) { set("wave", 1.6); say(lines[(Math.random() * lines.length) | 0]); } else { vy = 0; set("fall", 9); }
-  };
-  el.addEventListener("pointerup", drop); el.addEventListener("pointercancel", drop);
-  addEventListener("resize", () => { x = Math.min(x, maxX()); if (state !== "fall") y = Math.min(y, floor()); });
-  let raf;
-  document.addEventListener("visibilitychange", () => {
-    cancelAnimationFrame(raf);
-    if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  });
-  set("walk", 3); draw(); setTimeout(() => say("Hi! I'm YK's page buddy 👋"), 1200);
-  last = performance.now(); raf = requestAnimationFrame(tick);
+
+  function drop() {
+    if (!drag) return;
+
+    drag = null;
+    el.classList.remove("drag");
+
+    if (moved < 6) {
+      setState("wave", 1.8);
+      say("Hey! That tickles!");
+    } else {
+      velocityY = 0;
+      setState("fall", 8);
+      say("Wheeeee!");
+    }
+  }
+
+  el.addEventListener("pointerup", drop);
+  el.addEventListener("pointercancel", drop);
+
+  /* Window resize */
+  function resize() {
+    x = Math.min(x, maxX());
+
+    if (state !== "fall") {
+      y = Math.min(y, floor());
+    }
+
+    draw();
+  }
+
+  addEventListener("resize", resize);
+
+  /* Visibility management */
+  function visibilityChange() {
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+    } else {
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener(
+    "visibilitychange",
+    visibilityChange
+  );
+
+  /* Start */
+  setState("walk", 3);
+  draw();
+
+  const welcomeTimer = setTimeout(() => {
+    if (!destroyed) {
+      say("Hey! I'm YK's page buddy. 👋");
+    }
+  }, 1500);
+
+  last = performance.now();
+  raf = requestAnimationFrame(tick);
+
 })();
