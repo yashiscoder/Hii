@@ -5,15 +5,15 @@
 ========================================================== */
 
 (() => {
-  if (
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.getElementById("shj")
-  ) return;
+    if (
+        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.getElementById("shj")
+    ) return;
 
-  const SIZE = 76;
-  const LIME = "#a4ff1a";
+    const SIZE = 76;
+    const LAVENDER = "#C9B6FF";
 
-  const css = `
+    const css = `
   #shj {
     position: fixed;
     left: 0;
@@ -31,9 +31,9 @@
 
   #shj.drag {
     cursor: grabbing;
-    filter:
-      drop-shadow(0 0 12px rgba(164,255,26,.5))
-      drop-shadow(0 9px 12px rgba(0,0,0,.3));
+filter:
+  drop-shadow(0 0 10px rgba(201,182,255,.35))
+  drop-shadow(0 7px 12px rgba(0,0,0,.2));
   }
 
   #shj .m {
@@ -136,7 +136,7 @@
     top: 0;
     right: -3px;
     font: 800 15px monospace;
-    color: ${LIME};
+    color: #DCCBFF;
     opacity: 0;
     pointer-events: none;
   }
@@ -242,34 +242,34 @@
   }
   `;
 
-  const style = document.createElement("style");
-  style.id = "shj-style";
-  style.textContent = css;
-  document.head.appendChild(style);
+    const style = document.createElement("style");
+    style.id = "shj-style";
+    style.textContent = css;
+    document.head.appendChild(style);
 
-  /* Character */
-  const el = document.createElement("div");
-  el.id = "shj";
-  el.dataset.s = "idle";
-  el.dataset.d = "1";
-  el.setAttribute("aria-hidden", "true");
+    /* Character */
+    const el = document.createElement("div");
+    el.id = "shj";
+    el.dataset.s = "idle";
+    el.dataset.d = "1";
+    el.setAttribute("aria-hidden", "true");
 
-  el.innerHTML = `
+    el.innerHTML = `
     <div class="m">
 
       <svg viewBox="0 0 76 76">
 
         <defs>
-          <linearGradient id="shjBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#d1ff75"/>
-            <stop offset="45%" stop-color="${LIME}"/>
-            <stop offset="100%" stop-color="#70c900"/>
-          </linearGradient>
+            <linearGradient id="shjBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5EEFF"/>
+            <stop offset="50%" stop-color="#DCCBFF"/>
+            <stop offset="100%" stop-color="#B99AFF"/>
+            </linearGradient>
 
-          <linearGradient id="shjFeet" x1="0" y1="0" x2="0" y2="1">
-            <stop stop-color="#b5f84d"/>
-            <stop offset="100%" stop-color="#65a900"/>
-          </linearGradient>
+            <linearGradient id="shjFeet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E7D9FF"/>
+            <stop offset="100%" stop-color="#B99AFF"/>
+            </linearGradient>
 
           <filter id="shjGlow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="3" result="blur"/>
@@ -306,7 +306,7 @@
                C65 56 55 65 38 65
                C21 65 11 56 11 40Z"
             fill="url(#shjBody)"
-            stroke="#73bd0a"
+            stroke="#B99AFF"
             stroke-width="1.2"
           />
 
@@ -338,10 +338,11 @@
           </g>
 
           <!-- Blush -->
-          <ellipse cx="19" cy="47" rx="5" ry="3"
-            fill="#ff719f" opacity=".48"/>
-          <ellipse cx="57" cy="47" rx="5" ry="3"
-            fill="#ff719f" opacity=".48"/>
+            <ellipse cx="19" cy="47" rx="5" ry="3"
+            fill="#FF9EBB" opacity=".7"/>
+
+            <ellipse cx="57" cy="47" rx="5" ry="3"
+            fill="#FF9EBB" opacity=".7"/>
 
           <!-- Smile -->
           <path
@@ -374,254 +375,254 @@
     <div id="shjb"></div>
   `;
 
-  document.body.appendChild(el);
+    document.body.appendChild(el);
 
-  const bubble = el.querySelector("#shjb");
+    const bubble = el.querySelector("#shjb");
 
-  /* Messages */
-  const messages = [
-    "Hey! I'm YK's page buddy.",
-    "Have you explored the projects yet?",
-    "Yash builds things with AI & ML.",
-    "Python, NLP, FastAPI and .NET!",
-    "Psst... you can drag me!",
-    "Looking for an AI/ML developer? 👀",
-    "Don't forget to check the portfolio!",
-    "You're still here? Take a look around!",
-    "Catch me if you can!",
-    "I need a coffee break...",
-    "Hello there! 👋"
-  ];
+    /* Messages */
+    const messages = [
+        "Hey! I'm YK's page buddy.",
+        "Have you explored the projects yet?",
+        "Yash builds things with AI & ML.",
+        "Python, NLP, FastAPI and .NET!",
+        "Psst... you can drag me!",
+        "Looking for an AI/ML developer? 👀",
+        "Don't forget to check the portfolio!",
+        "You're still here? Take a look around!",
+        "Catch me if you can!",
+        "I need a coffee break...",
+        "Hello there! 👋"
+    ];
 
-  let bubbleTimer;
+    let bubbleTimer;
 
-  function say(message, duration = 2500) {
-    bubble.textContent = message;
-    bubble.classList.add("on");
+    function say(message, duration = 2500) {
+        bubble.textContent = message;
+        bubble.classList.add("on");
 
-    clearTimeout(bubbleTimer);
+        clearTimeout(bubbleTimer);
 
-    bubbleTimer = setTimeout(() => {
-      bubble.classList.remove("on");
-    }, duration);
-  }
-
-  /* Position */
-  const floor = () => innerHeight - SIZE - 6;
-  const maxX = () => Math.max(0, innerWidth - SIZE);
-
-  let x = innerWidth * .2;
-  let y = floor();
-
-  let velocityY = 0;
-  let direction = 1;
-  let state = "walk";
-  let timer = 3;
-
-  let last = 0;
-  let drag = null;
-  let moved = 0;
-  let raf = 0;
-  let destroyed = false;
-
-  const setState = (next, duration = 2) => {
-    state = next;
-    timer = duration;
-
-    el.dataset.s = next;
-    el.dataset.d = direction;
-  };
-
-  function draw() {
-    el.style.transform =
-      `translate3d(${x}px,${y}px,0)`;
-  }
-
-  /* Random behaviour */
-  function chooseBehaviour() {
-    const r = Math.random();
-
-    if (r < .48) {
-      direction = Math.random() < .5 ? -1 : 1;
-      setState("walk", 3 + Math.random() * 4);
-    } else if (r < .68) {
-      setState("idle", 2 + Math.random() * 3);
-    } else if (r < .80) {
-      setState("sit", 3 + Math.random() * 3);
-    } else if (r < .91) {
-      setState("sleep", 5 + Math.random() * 4);
-    } else {
-      setState("wave", 1.8);
-      say(messages[Math.floor(Math.random() * messages.length)]);
-    }
-  }
-
-  /* Animation loop */
-  function tick(now) {
-    if (destroyed) return;
-
-    const dt = last
-      ? Math.min((now - last) / 1000, .05)
-      : 0;
-
-    last = now;
-
-    if (!drag) {
-      timer -= dt;
-
-      if (state === "walk") {
-        x += direction * 72 * dt;
-
-        if (x <= 0 || x >= maxX()) {
-          x = Math.max(0, Math.min(maxX(), x));
-
-          if (Math.random() < .5) {
-            direction = x === 0 ? 1 : -1;
-            setState("climb", 2 + Math.random() * 2);
-          } else {
-            direction *= -1;
-          }
-
-          el.dataset.d = direction;
-        }
-      }
-
-      else if (state === "climb") {
-        y -= 48 * dt;
-
-        if (timer <= 0 || y < innerHeight * .35) {
-          velocityY = 0;
-          setState("fall", 8);
-        }
-      }
-
-      else if (state === "fall") {
-        velocityY += 1600 * dt;
-        y += velocityY * dt;
-
-        if (y >= floor()) {
-          y = floor();
-          velocityY = 0;
-          setState("idle", 1.5);
-        }
-      }
-
-      /* Falling after viewport resize */
-      if (
-        state !== "fall" &&
-        state !== "climb" &&
-        y < floor()
-      ) {
-        velocityY = 0;
-        setState("fall", 8);
-      }
-
-      if (
-        timer <= 0 &&
-        !["fall", "climb"].includes(state)
-      ) {
-        chooseBehaviour();
-      }
-
-      draw();
+        bubbleTimer = setTimeout(() => {
+            bubble.classList.remove("on");
+        }, duration);
     }
 
-    raf = requestAnimationFrame(tick);
-  }
+    /* Position */
+    const floor = () => innerHeight - SIZE - 6;
+    const maxX = () => Math.max(0, innerWidth - SIZE);
 
-  /* Drag interaction */
-  el.addEventListener("pointerdown", e => {
-    if (e.button !== undefined && e.button !== 0) return;
+    let x = innerWidth * .2;
+    let y = floor();
 
-    el.setPointerCapture(e.pointerId);
+    let velocityY = 0;
+    let direction = 1;
+    let state = "walk";
+    let timer = 3;
 
-    drag = {
-      dx: e.clientX - x,
-      dy: e.clientY - y
+    let last = 0;
+    let drag = null;
+    let moved = 0;
+    let raf = 0;
+    let destroyed = false;
+
+    const setState = (next, duration = 2) => {
+        state = next;
+        timer = duration;
+
+        el.dataset.s = next;
+        el.dataset.d = direction;
     };
 
-    moved = 0;
+    function draw() {
+        el.style.transform =
+            `translate3d(${x}px,${y}px,0)`;
+    }
 
-    el.classList.add("drag");
-    setState("drag", 99);
+    /* Random behaviour */
+    function chooseBehaviour() {
+        const r = Math.random();
 
-    bubble.classList.remove("on");
+        if (r < .48) {
+            direction = Math.random() < .5 ? -1 : 1;
+            setState("walk", 3 + Math.random() * 4);
+        } else if (r < .68) {
+            setState("idle", 2 + Math.random() * 3);
+        } else if (r < .80) {
+            setState("sit", 3 + Math.random() * 3);
+        } else if (r < .91) {
+            setState("sleep", 5 + Math.random() * 4);
+        } else {
+            setState("wave", 1.8);
+            say(messages[Math.floor(Math.random() * messages.length)]);
+        }
+    }
 
-    e.preventDefault();
-  });
+    /* Animation loop */
+    function tick(now) {
+        if (destroyed) return;
 
-  el.addEventListener("pointermove", e => {
-    if (!drag) return;
+        const dt = last
+            ? Math.min((now - last) / 1000, .05)
+            : 0;
 
-    const nx = e.clientX - drag.dx;
-    const ny = e.clientY - drag.dy;
+        last = now;
 
-    moved += Math.abs(nx - x) + Math.abs(ny - y);
+        if (!drag) {
+            timer -= dt;
 
-    x = Math.max(0, Math.min(maxX(), nx));
-    y = Math.max(0, Math.min(floor(), ny));
+            if (state === "walk") {
+                x += direction * 72 * dt;
 
+                if (x <= 0 || x >= maxX()) {
+                    x = Math.max(0, Math.min(maxX(), x));
+
+                    if (Math.random() < .5) {
+                        direction = x === 0 ? 1 : -1;
+                        setState("climb", 2 + Math.random() * 2);
+                    } else {
+                        direction *= -1;
+                    }
+
+                    el.dataset.d = direction;
+                }
+            }
+
+            else if (state === "climb") {
+                y -= 48 * dt;
+
+                if (timer <= 0 || y < innerHeight * .35) {
+                    velocityY = 0;
+                    setState("fall", 8);
+                }
+            }
+
+            else if (state === "fall") {
+                velocityY += 1600 * dt;
+                y += velocityY * dt;
+
+                if (y >= floor()) {
+                    y = floor();
+                    velocityY = 0;
+                    setState("idle", 1.5);
+                }
+            }
+
+            /* Falling after viewport resize */
+            if (
+                state !== "fall" &&
+                state !== "climb" &&
+                y < floor()
+            ) {
+                velocityY = 0;
+                setState("fall", 8);
+            }
+
+            if (
+                timer <= 0 &&
+                !["fall", "climb"].includes(state)
+            ) {
+                chooseBehaviour();
+            }
+
+            draw();
+        }
+
+        raf = requestAnimationFrame(tick);
+    }
+
+    /* Drag interaction */
+    el.addEventListener("pointerdown", e => {
+        if (e.button !== undefined && e.button !== 0) return;
+
+        el.setPointerCapture(e.pointerId);
+
+        drag = {
+            dx: e.clientX - x,
+            dy: e.clientY - y
+        };
+
+        moved = 0;
+
+        el.classList.add("drag");
+        setState("drag", 99);
+
+        bubble.classList.remove("on");
+
+        e.preventDefault();
+    });
+
+    el.addEventListener("pointermove", e => {
+        if (!drag) return;
+
+        const nx = e.clientX - drag.dx;
+        const ny = e.clientY - drag.dy;
+
+        moved += Math.abs(nx - x) + Math.abs(ny - y);
+
+        x = Math.max(0, Math.min(maxX(), nx));
+        y = Math.max(0, Math.min(floor(), ny));
+
+        draw();
+    });
+
+    function drop() {
+        if (!drag) return;
+
+        drag = null;
+        el.classList.remove("drag");
+
+        if (moved < 6) {
+            setState("wave", 1.8);
+            say("Hey! That tickles!");
+        } else {
+            velocityY = 0;
+            setState("fall", 8);
+            say("Wheeeee!");
+        }
+    }
+
+    el.addEventListener("pointerup", drop);
+    el.addEventListener("pointercancel", drop);
+
+    /* Window resize */
+    function resize() {
+        x = Math.min(x, maxX());
+
+        if (state !== "fall") {
+            y = Math.min(y, floor());
+        }
+
+        draw();
+    }
+
+    addEventListener("resize", resize);
+
+    /* Visibility management */
+    function visibilityChange() {
+        if (document.hidden) {
+            cancelAnimationFrame(raf);
+        } else {
+            last = performance.now();
+            raf = requestAnimationFrame(tick);
+        }
+    }
+
+    document.addEventListener(
+        "visibilitychange",
+        visibilityChange
+    );
+
+    /* Start */
+    setState("walk", 3);
     draw();
-  });
 
-  function drop() {
-    if (!drag) return;
+    const welcomeTimer = setTimeout(() => {
+        if (!destroyed) {
+            say("Hey! I'm YK's page buddy. 👋");
+        }
+    }, 1500);
 
-    drag = null;
-    el.classList.remove("drag");
-
-    if (moved < 6) {
-      setState("wave", 1.8);
-      say("Hey! That tickles!");
-    } else {
-      velocityY = 0;
-      setState("fall", 8);
-      say("Wheeeee!");
-    }
-  }
-
-  el.addEventListener("pointerup", drop);
-  el.addEventListener("pointercancel", drop);
-
-  /* Window resize */
-  function resize() {
-    x = Math.min(x, maxX());
-
-    if (state !== "fall") {
-      y = Math.min(y, floor());
-    }
-
-    draw();
-  }
-
-  addEventListener("resize", resize);
-
-  /* Visibility management */
-  function visibilityChange() {
-    if (document.hidden) {
-      cancelAnimationFrame(raf);
-    } else {
-      last = performance.now();
-      raf = requestAnimationFrame(tick);
-    }
-  }
-
-  document.addEventListener(
-    "visibilitychange",
-    visibilityChange
-  );
-
-  /* Start */
-  setState("walk", 3);
-  draw();
-
-  const welcomeTimer = setTimeout(() => {
-    if (!destroyed) {
-      say("Hey! I'm YK's page buddy. 👋");
-    }
-  }, 1500);
-
-  last = performance.now();
-  raf = requestAnimationFrame(tick);
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
 
 })();
