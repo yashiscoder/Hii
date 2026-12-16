@@ -5,15 +5,15 @@
 ========================================================== */
 
 (() => {
-    if (
-        matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        document.getElementById("shj")
-    ) return;
+  if (
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.getElementById("shj")
+  ) return;
 
-    const SIZE = 76;
-    const LAVENDER = "#C9B6FF";
+  const SIZE = 76;
+  const LAVENDER = "#C9B6FF";
 
-    const css = `
+  const css = `
   #shj {
     position: fixed;
     left: 0;
@@ -154,18 +154,18 @@ filter:
     transform: translateX(-50%) translateY(5px);
 
     width: max-content;
-    max-width: 190px;
+    max-width: 260px;
     white-space: normal;
     text-align: center;
 
-    padding: 9px 13px;
+    padding: 12px 15px;
     border-radius: 12px;
 
     color: #f5f5f5;
     background: rgba(18,20,18,.94);
-    border: 1px solid rgba(164,255,26,.32);
+    border: 1px solid rgba(201,182,255,.4);
 
-    font: 500 11px/1.5 "DM Mono", monospace;
+    font: 500 12px/1.6 "DM Mono", monospace;
 
     box-shadow: 0 8px 30px rgba(0,0,0,.25);
 
@@ -242,19 +242,19 @@ filter:
   }
   `;
 
-    const style = document.createElement("style");
-    style.id = "shj-style";
-    style.textContent = css;
-    document.head.appendChild(style);
+  const style = document.createElement("style");
+  style.id = "shj-style";
+  style.textContent = css;
+  document.head.appendChild(style);
 
-    /* Character */
-    const el = document.createElement("div");
-    el.id = "shj";
-    el.dataset.s = "idle";
-    el.dataset.d = "1";
-    el.setAttribute("aria-hidden", "true");
+  /* Character */
+  const el = document.createElement("div");
+  el.id = "shj";
+  el.dataset.s = "idle";
+  el.dataset.d = "1";
+  el.setAttribute("aria-hidden", "true");
 
-    el.innerHTML = `
+  el.innerHTML = `
     <div class="m">
 
       <svg viewBox="0 0 76 76">
@@ -375,254 +375,287 @@ filter:
     <div id="shjb"></div>
   `;
 
-    document.body.appendChild(el);
+  document.body.appendChild(el);
 
-    const bubble = el.querySelector("#shjb");
+  const bubble = el.querySelector("#shjb");
 
-    /* Messages */
-    const messages = [
-        "Hey! I'm YK's page buddy.",
-        "Have you explored the projects yet?",
-        "Yash builds things with AI & ML.",
-        "Python, NLP, FastAPI and .NET!",
-        "Psst... you can drag me!",
-        "Looking for an AI/ML developer? 👀",
-        "Don't forget to check the portfolio!",
-        "You're still here? Take a look around!",
-        "Catch me if you can!",
-        "I need a coffee break...",
-        "Hello there! 👋"
-    ];
+  /* Messages */
 
-    let bubbleTimer;
+  const messages = [
+    "Welcome to Yash's portfolio! I handle entertainment. He handles the code. 😎",
+    "This human builds AI/ML projects. I'm still waiting for my salary.",
+    "Python, NLP, FastAPI, .NET... basically, he speaks robot.",
+    "Explore the Projects section. I promise the bugs are mostly under control.",
+    "Looking for an AI/ML developer? You've found the right human. 👀",
+    "Fun fact: I run on JavaScript. Yash runs on coffee and debugging.",
+    "You can drag me around. Finally, someone is giving me a lift!",
+    "Check out the experience section. That's where the real work happens.",
+    "Still scrolling? Impressive. Your curiosity has excellent stamina.",
+    "I was told this website is responsive. Try resizing it. Don't break me!",
+    "Yash works with machine learning. I work with emotional damage.",
+    "Need a developer? Check the contact section. Don't hire me. I'm expensive.",
+    "I tried learning Python. Now I'm a snake with career ambitions.",
+    "Behind every great developer is a suspicious number of console.log() statements.",
+    "Don't just admire the website. Explore the projects!",
+    "404: My lunch break not found.",
+    "I'm not lazy. I'm running in energy-saving mode.",
+    "Yash builds intelligent systems. I occasionally forget what I was saying.",
+    "Click around! There are projects here, not just my handsome face.",
+    "If you like what you see, let's build something interesting together!"
+  ];
 
-    function say(message, duration = 2500) {
-        bubble.textContent = message;
-        bubble.classList.add("on");
 
-        clearTimeout(bubbleTimer);
+  let bubbleTimer;
 
-        bubbleTimer = setTimeout(() => {
-            bubble.classList.remove("on");
-        }, duration);
+  function say(message, duration = 5000) {
+    bubble.textContent = message;
+    bubble.classList.add("on");
+
+    clearTimeout(bubbleTimer);
+
+    bubbleTimer = setTimeout(() => {
+      bubble.classList.remove("on");
+    }, duration);
+  }
+
+  /* Position */
+  const floor = () => innerHeight - SIZE - 6;
+  const maxX = () => Math.max(0, innerWidth - SIZE);
+
+  let x = innerWidth * .2;
+  let y = floor();
+
+  let velocityY = 0;
+  let direction = 1;
+  let state = "walk";
+  let timer = 3;
+
+  let last = 0;
+  let drag = null;
+  let moved = 0;
+  let raf = 0;
+  let destroyed = false;
+
+  const setState = (next, duration = 2) => {
+    state = next;
+    timer = duration;
+
+    el.dataset.s = next;
+    el.dataset.d = direction;
+  };
+
+  function draw() {
+    el.style.transform =
+      `translate3d(${x}px,${y}px,0)`;
+  }
+
+  /* Random behaviour */
+  function chooseBehaviour() {
+    const r = Math.random();
+
+    if (r < .48) {
+      direction = Math.random() < .5 ? -1 : 1;
+      setState("walk", 3 + Math.random() * 4);
+    } else if (r < .68) {
+      setState("idle", 2 + Math.random() * 3);
+    } else if (r < .80) {
+      setState("sit", 3 + Math.random() * 3);
+    } else if (r < .91) {
+      setState("sleep", 5 + Math.random() * 4);
+    } else {
+      setState("wave", 1.8);
+      say(messages[Math.floor(Math.random() * messages.length)]);
+    }
+  }
+
+  /* Animation loop */
+  function tick(now) {
+    if (destroyed) return;
+
+    const dt = last
+      ? Math.min((now - last) / 1000, .05)
+      : 0;
+
+    last = now;
+
+    if (!drag) {
+      timer -= dt;
+
+      if (state === "walk") {
+        x += direction * 72 * dt;
+
+        if (x <= 0 || x >= maxX()) {
+          x = Math.max(0, Math.min(maxX(), x));
+
+          if (Math.random() < .5) {
+            direction = x === 0 ? 1 : -1;
+            setState("climb", 2 + Math.random() * 2);
+          } else {
+            direction *= -1;
+          }
+
+          el.dataset.d = direction;
+        }
+      }
+
+      else if (state === "climb") {
+        y -= 48 * dt;
+
+        if (timer <= 0 || y < innerHeight * .35) {
+          velocityY = 0;
+          setState("fall", 8);
+        }
+      }
+
+      else if (state === "fall") {
+        const MOON_GRAVITY = 270;
+        velocityY += MOON_GRAVITY * dt;
+        y += velocityY * dt;
+
+        if (y >= floor()) {
+          y = floor();
+          velocityY = 0;
+          setState("idle", 1.5);
+        }
+      }
+
+      /* Falling after viewport resize */
+      if (
+        state !== "fall" &&
+        state !== "climb" &&
+        y < floor()
+      ) {
+        velocityY = 0;
+        setState("fall", 8);
+      }
+
+      if (
+        timer <= 0 &&
+        !["fall", "climb"].includes(state)
+      ) {
+        chooseBehaviour();
+      }
+
+      draw();
     }
 
-    /* Position */
-    const floor = () => innerHeight - SIZE - 6;
-    const maxX = () => Math.max(0, innerWidth - SIZE);
+    raf = requestAnimationFrame(tick);
+  }
 
-    let x = innerWidth * .2;
-    let y = floor();
+  /* Drag interaction */
+  el.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
 
-    let velocityY = 0;
-    let direction = 1;
-    let state = "walk";
-    let timer = 3;
+    el.setPointerCapture(e.pointerId);
 
-    let last = 0;
-    let drag = null;
-    let moved = 0;
-    let raf = 0;
-    let destroyed = false;
-
-    const setState = (next, duration = 2) => {
-        state = next;
-        timer = duration;
-
-        el.dataset.s = next;
-        el.dataset.d = direction;
+    drag = {
+      dx: e.clientX - x,
+      dy: e.clientY - y
     };
 
-    function draw() {
-        el.style.transform =
-            `translate3d(${x}px,${y}px,0)`;
-    }
+    moved = 0;
 
-    /* Random behaviour */
-    function chooseBehaviour() {
-        const r = Math.random();
+    el.classList.add("drag");
+    setState("drag", 99);
 
-        if (r < .48) {
-            direction = Math.random() < .5 ? -1 : 1;
-            setState("walk", 3 + Math.random() * 4);
-        } else if (r < .68) {
-            setState("idle", 2 + Math.random() * 3);
-        } else if (r < .80) {
-            setState("sit", 3 + Math.random() * 3);
-        } else if (r < .91) {
-            setState("sleep", 5 + Math.random() * 4);
-        } else {
-            setState("wave", 1.8);
-            say(messages[Math.floor(Math.random() * messages.length)]);
-        }
-    }
+    bubble.classList.remove("on");
 
-    /* Animation loop */
-    function tick(now) {
-        if (destroyed) return;
+    e.preventDefault();
+  });
 
-        const dt = last
-            ? Math.min((now - last) / 1000, .05)
-            : 0;
+  el.addEventListener("pointermove", e => {
+    if (!drag) return;
 
-        last = now;
+    const nx = e.clientX - drag.dx;
+    const ny = e.clientY - drag.dy;
 
-        if (!drag) {
-            timer -= dt;
+    moved += Math.abs(nx - x) + Math.abs(ny - y);
 
-            if (state === "walk") {
-                x += direction * 72 * dt;
+    x = Math.max(0, Math.min(maxX(), nx));
+    y = Math.max(0, Math.min(floor(), ny));
 
-                if (x <= 0 || x >= maxX()) {
-                    x = Math.max(0, Math.min(maxX(), x));
-
-                    if (Math.random() < .5) {
-                        direction = x === 0 ? 1 : -1;
-                        setState("climb", 2 + Math.random() * 2);
-                    } else {
-                        direction *= -1;
-                    }
-
-                    el.dataset.d = direction;
-                }
-            }
-
-            else if (state === "climb") {
-                y -= 48 * dt;
-
-                if (timer <= 0 || y < innerHeight * .35) {
-                    velocityY = 0;
-                    setState("fall", 8);
-                }
-            }
-
-            else if (state === "fall") {
-                velocityY += 1600 * dt;
-                y += velocityY * dt;
-
-                if (y >= floor()) {
-                    y = floor();
-                    velocityY = 0;
-                    setState("idle", 1.5);
-                }
-            }
-
-            /* Falling after viewport resize */
-            if (
-                state !== "fall" &&
-                state !== "climb" &&
-                y < floor()
-            ) {
-                velocityY = 0;
-                setState("fall", 8);
-            }
-
-            if (
-                timer <= 0 &&
-                !["fall", "climb"].includes(state)
-            ) {
-                chooseBehaviour();
-            }
-
-            draw();
-        }
-
-        raf = requestAnimationFrame(tick);
-    }
-
-    /* Drag interaction */
-    el.addEventListener("pointerdown", e => {
-        if (e.button !== undefined && e.button !== 0) return;
-
-        el.setPointerCapture(e.pointerId);
-
-        drag = {
-            dx: e.clientX - x,
-            dy: e.clientY - y
-        };
-
-        moved = 0;
-
-        el.classList.add("drag");
-        setState("drag", 99);
-
-        bubble.classList.remove("on");
-
-        e.preventDefault();
-    });
-
-    el.addEventListener("pointermove", e => {
-        if (!drag) return;
-
-        const nx = e.clientX - drag.dx;
-        const ny = e.clientY - drag.dy;
-
-        moved += Math.abs(nx - x) + Math.abs(ny - y);
-
-        x = Math.max(0, Math.min(maxX(), nx));
-        y = Math.max(0, Math.min(floor(), ny));
-
-        draw();
-    });
-
-    function drop() {
-        if (!drag) return;
-
-        drag = null;
-        el.classList.remove("drag");
-
-        if (moved < 6) {
-            setState("wave", 1.8);
-            say("Hey! That tickles!");
-        } else {
-            velocityY = 0;
-            setState("fall", 8);
-            say("Wheeeee!");
-        }
-    }
-
-    el.addEventListener("pointerup", drop);
-    el.addEventListener("pointercancel", drop);
-
-    /* Window resize */
-    function resize() {
-        x = Math.min(x, maxX());
-
-        if (state !== "fall") {
-            y = Math.min(y, floor());
-        }
-
-        draw();
-    }
-
-    addEventListener("resize", resize);
-
-    /* Visibility management */
-    function visibilityChange() {
-        if (document.hidden) {
-            cancelAnimationFrame(raf);
-        } else {
-            last = performance.now();
-            raf = requestAnimationFrame(tick);
-        }
-    }
-
-    document.addEventListener(
-        "visibilitychange",
-        visibilityChange
-    );
-
-    /* Start */
-    setState("walk", 3);
     draw();
+  });
 
-    const welcomeTimer = setTimeout(() => {
-        if (!destroyed) {
-            say("Hey! I'm YK's page buddy. 👋");
-        }
-    }, 1500);
 
+/* =========================================
+   BADMAS BHAI — Drop & Moon Gravity System
+========================================= */
+
+function drop() {
+  if (!drag) return;
+
+  drag = null;
+  el.classList.remove("drag");
+
+  if (moved < 6) {
+    // Click reaction
+    setState("wave", 1.8);
+    say("Oye! Don't poke me. I'm a highly sophisticated piece of JavaScript. 😤", 5000);
+  } else {
+    // Release and fall under Moon gravity
+    velocityY = 0;
+    setState("fall", 8);
+    say("Houston, we have a problem! Moon gravity activated. My landing skills are still in beta. 🌙", 6500);
+  }
+}
+
+/* Drag event listeners */
+el.addEventListener("pointerup", drop);
+el.addEventListener("pointercancel", drop);
+
+/* =========================================
+   WINDOW RESIZE
+========================================= */
+
+function resize() {
+  x = Math.max(0, Math.min(x, maxX()));
+
+  if (state !== "fall") {
+    y = Math.min(y, floor());
+  }
+
+  draw();
+}
+
+addEventListener("resize", resize);
+
+/* =========================================
+   VISIBILITY MANAGEMENT
+========================================= */
+
+function visibilityChange() {
+  if (document.hidden) {
+    cancelAnimationFrame(raf);
+  } else {
     last = performance.now();
     raf = requestAnimationFrame(tick);
+  }
+}
+
+document.addEventListener(
+  "visibilitychange",
+  visibilityChange
+);
+
+/* =========================================
+   INITIALIZE BADMAS BHAI
+========================================= */
+
+// Initial walking state
+setState("walk", 3);
+draw();
+
+// Welcome message
+setTimeout(() => {
+  if (!destroyed) {
+    say("Hey! I'm Badmas Bhai. 👋");
+  }
+}, 1500);
+
+// Start animation
+last = performance.now();
+raf = requestAnimationFrame(tick);
 
 })();
+;
